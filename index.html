@@ -74,7 +74,7 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 10px 12px;
+      padding: 9px 12px;
       width: 100%;
     }
 
@@ -235,7 +235,7 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px;
       width: min(440px, calc(100vw - 24px));
       margin: auto;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
@@ -249,7 +249,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-weight: 700;
       font-size: 15px;
     }
@@ -257,19 +257,29 @@
     .form-grid {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .top-fields {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .service-col {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .kana-col {
+      flex: 0 0 135px;
+      min-width: 0;
     }
 
     .field-group {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-    }
-
-    .label-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      gap: 4px;
     }
 
     .field-label {
@@ -279,18 +289,18 @@
     }
 
     .toggle-kana-btn {
-      padding: 2px 8px;
-      font-size: 11px;
+      padding: 9px 10px;
+      font-size: 12px;
       font-weight: 600;
-      border-radius: 6px;
-      color: var(--accent);
-      background: transparent;
+      color: var(--muted);
+      background: var(--surface-2);
       border: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
     .toggle-kana-btn:hover {
-      background: var(--surface-2);
-      border-color: var(--accent);
+      color: var(--text);
+      border-color: #3d4657;
     }
 
     .hidden {
@@ -308,7 +318,7 @@
     }
 
     .pw-input-wrap button {
-      padding: 10px 12px;
+      padding: 9px 12px;
       font-size: 13px;
     }
 
@@ -316,7 +326,7 @@
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     /* Data Backup Modal */
@@ -401,17 +411,18 @@
       <div class="form-grid">
         <input type="hidden" id="entryId" />
 
-        <div class="field-group">
-          <div class="label-row">
+        <div class="top-fields">
+          <div class="field-group service-col">
             <label class="field-label" for="fieldService">サービス名</label>
-            <button type="button" class="toggle-kana-btn" id="toggleKanaBtn">+ 読み仮名</button>
+            <input type="text" id="fieldService" required />
           </div>
-          <input type="text" id="fieldService" required />
-        </div>
 
-        <div class="field-group hidden" id="kanaGroup">
-          <label class="field-label" for="fieldKana">読み仮名</label>
-          <input type="text" id="fieldKana" />
+          <button type="button" class="toggle-kana-btn" id="toggleKanaBtn">+ 読み仮名</button>
+
+          <div class="field-group kana-col hidden" id="kanaGroup">
+            <label class="field-label" for="fieldKana">読み仮名</label>
+            <input type="text" id="fieldKana" />
+          </div>
         </div>
 
         <div class="field-group">

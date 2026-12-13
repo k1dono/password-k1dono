@@ -35,7 +35,7 @@
     }
 
     body {
-      padding: 84px 12px 12px;
+      padding: 0 12px 24px;
       max-width: 960px;
       margin: 0 auto;
     }
@@ -92,12 +92,17 @@
       border-color: var(--accent);
     }
 
-    /* Top Bar */
+    /* Sticky Top Bar */
     .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       display: flex;
       gap: 8px;
       align-items: center;
-      margin-bottom: 10px;
+      background: var(--bg);
+      padding: 84px 0 10px;
+      margin-bottom: 4px;
     }
 
     .search-box {

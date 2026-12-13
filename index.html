@@ -6,17 +6,17 @@
   <title>PassVault</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --surface: #171a21;
-      --surface-hover: #1e222b;
-      --border: #282d38;
-      --text: #e6e8ec;
+      --bg: #0d1015;
+      --surface: #151921;
+      --surface-2: #1c212b;
+      --surface-hover: #222834;
+      --border: #2a313d;
+      --text: #e6e9ef;
       --muted: #8b93a5;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --danger: #ef4444;
-      --success: #22c55e;
-      --radius: 8px;
+      --radius: 10px;
     }
 
     * {
@@ -30,43 +30,33 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.4;
-      padding: 12px;
+      padding: 14px;
       max-width: 960px;
       margin: 0 auto;
-    }
-
-    /* Hide number input spinners */
-    input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-    input[type="number"] {
-      -moz-appearance: textfield;
     }
 
     button {
       font: inherit;
       color: inherit;
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 6px 10px;
+      padding: 8px 14px;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
       white-space: nowrap;
+      font-weight: 600;
     }
 
     button:hover {
       background: var(--surface-hover);
-      border-color: #3a4150;
+      border-color: #3d4657;
     }
 
     button.primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
-      font-weight: 600;
     }
 
     button.primary:hover {
@@ -78,17 +68,17 @@
       color: var(--danger);
     }
 
-    input, textarea, select {
+    input, textarea {
       font: inherit;
       color: var(--text);
-      background: var(--bg);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 7px 10px;
+      padding: 10px 12px;
       width: 100%;
     }
 
-    input:focus, textarea:focus, select:focus {
+    input:focus, textarea:focus {
       outline: none;
       border-color: var(--accent);
     }
@@ -98,46 +88,19 @@
       display: flex;
       gap: 8px;
       align-items: center;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .search-box {
-      flex: 1 1 200px;
+      flex: 1;
+      background: var(--surface);
+      padding: 9px 12px;
     }
 
     .toolbar-actions {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       align-items: center;
-    }
-
-    /* Category Filter Chips */
-    .categories {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
-    .categories::-webkit-scrollbar {
-      display: none;
-    }
-
-    .chip {
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-
-    .chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
     }
 
     /* Row List */
@@ -169,28 +132,12 @@
       gap: 2px;
     }
 
-    .service-top {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-
     .service-name {
       font-weight: 600;
       font-size: 14px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-    }
-
-    .badge {
-      font-size: 11px;
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: #232834;
-      color: var(--muted);
-      flex-shrink: 0;
     }
 
     .service-meta {
@@ -227,7 +174,7 @@
       min-width: 0;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 4px 6px;
     }
 
@@ -250,6 +197,7 @@
     .icon-btn {
       padding: 3px 6px;
       font-size: 12px;
+      font-weight: 500;
       border: none;
       background: transparent;
       color: var(--muted);
@@ -267,8 +215,9 @@
     }
 
     .col-actions button {
-      padding: 4px 8px;
+      padding: 5px 9px;
       font-size: 12px;
+      font-weight: 500;
     }
 
     .empty {
@@ -280,40 +229,53 @@
       border-radius: var(--radius);
     }
 
-    /* Modal */
+    /* Modals */
     dialog {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      width: min(460px, calc(100vw - 24px));
+      border-radius: 14px;
+      padding: 18px;
+      width: min(440px, calc(100vw - 24px));
       margin: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
     }
 
     dialog::backdrop {
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.7);
     }
 
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      font-weight: 600;
+      margin-bottom: 14px;
+      font-weight: 700;
       font-size: 15px;
     }
 
     .form-grid {
       display: flex;
       flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    .form-row {
+    .field-group {
       display: flex;
-      gap: 8px;
-      align-items: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
     }
 
     .pw-input-wrap {
@@ -326,42 +288,41 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
-    .gen-bar {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 6px 8px;
-      font-size: 12px;
-    }
-
-    .gen-bar input[type="number"] {
-      width: 54px;
-      padding: 3px 6px;
-      text-align: center;
-    }
-
-    .gen-bar label {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      color: var(--muted);
-    }
-
-    .gen-bar input[type="checkbox"] {
-      width: auto;
-      accent-color: var(--accent);
+    .pw-input-wrap button {
+      padding: 10px 12px;
+      font-size: 13px;
     }
 
     .modal-footer {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 16px;
+    }
+
+    /* Data Backup Modal */
+    .data-modal {
+      width: min(360px, calc(100vw - 24px));
+      padding: 20px;
+    }
+
+    .data-modal-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .data-modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .data-modal-actions button {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 14px;
+      text-align: center;
     }
 
     /* Toast */
@@ -392,6 +353,9 @@
         grid-template-columns: 1fr;
         gap: 6px;
       }
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
       .col-actions {
         justify-content: flex-end;
       }
@@ -401,19 +365,16 @@
 <body>
 
   <div class="toolbar">
-    <input type="search" id="searchInput" class="search-box" placeholder="検索（サービス名・ID・カテゴリ・メモ）" />
+    <input type="search" id="searchInput" class="search-box" placeholder="検索" />
     <div class="toolbar-actions">
       <button class="primary" id="addBtn">+ 追加</button>
-      <button id="exportBtn">JSON出力</button>
-      <button id="importBtn">JSON読込</button>
-      <input type="file" id="importFile" accept=".json,application/json" hidden />
+      <button id="dataBtn">データ</button>
     </div>
   </div>
 
-  <div class="categories" id="categoryBar"></div>
-
   <div class="list" id="entryList"></div>
 
+  <!-- Add / Edit Modal -->
   <dialog id="entryModal">
     <form id="entryForm" method="dialog">
       <div class="modal-header">
@@ -424,31 +385,39 @@
       <div class="form-grid">
         <input type="hidden" id="entryId" />
 
-        <div class="form-row">
-          <input type="text" id="fieldService" placeholder="サービス名 *" required />
-          <input type="text" id="fieldCategory" placeholder="カテゴリ" list="categorySuggestions" style="max-width: 150px;" />
-          <datalist id="categorySuggestions"></datalist>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label class="field-label" for="fieldService">サービス名</label>
+            <input type="text" id="fieldService" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="fieldKana">読み仮名</label>
+            <input type="text" id="fieldKana" />
+          </div>
         </div>
 
-        <input type="text" id="fieldLoginId" placeholder="ログインID（メール / ユーザー名）" />
-
-        <div class="pw-input-wrap">
-          <input type="password" id="fieldPassword" placeholder="パスワード" />
-          <button type="button" id="toggleModalPwBtn">表示</button>
-          <button type="button" id="generatePwBtn">生成</button>
+        <div class="field-group">
+          <label class="field-label" for="fieldLoginId">ログインID</label>
+          <input type="text" id="fieldLoginId" />
         </div>
 
-        <div class="gen-bar">
-          <span>文字数</span>
-          <input type="number" id="genLength" value="16" min="4" max="64" />
-          <label><input type="checkbox" id="genSymbols" checked />記号</label>
-          <label><input type="checkbox" id="genNumbers" checked />数字</label>
-          <label><input type="checkbox" id="genUpper" checked />大文字</label>
+        <div class="field-group">
+          <label class="field-label" for="fieldPassword">パスワード</label>
+          <div class="pw-input-wrap">
+            <input type="password" id="fieldPassword" />
+            <button type="button" id="toggleModalPwBtn">表示</button>
+          </div>
         </div>
 
-        <input type="url" id="fieldUrl" placeholder="URL（https://...）" />
+        <div class="field-group">
+          <label class="field-label" for="fieldUrl">URL</label>
+          <input type="url" id="fieldUrl" />
+        </div>
 
-        <textarea id="fieldMemo" rows="2" placeholder="メモ"></textarea>
+        <div class="field-group">
+          <label class="field-label" for="fieldMemo">メモ</label>
+          <textarea id="fieldMemo" rows="2"></textarea>
+        </div>
       </div>
 
       <div class="modal-footer">
@@ -458,36 +427,40 @@
     </form>
   </dialog>
 
+  <!-- Backup / Restore Modal -->
+  <dialog id="dataModal" class="data-modal">
+    <div class="data-modal-title">バックアップ / 復元</div>
+    <div class="data-modal-actions">
+      <button type="button" class="primary" id="exportBtn">JSONエクスポート</button>
+      <button type="button" id="importBtn">JSONインポート</button>
+      <button type="button" id="closeDataModalBtn">閉じる</button>
+    </div>
+    <input type="file" id="importFile" accept=".json,application/json" hidden />
+  </dialog>
+
   <div class="toast" id="toast"></div>
 
   <script>
     const STORAGE_KEY = "plain_pass_vault_v1";
 
     let entries = loadEntries();
-    let selectedCategory = "ALL";
     let searchQuery = "";
     const revealedIds = new Set();
 
     const searchInput = document.getElementById("searchInput");
-    const categoryBar = document.getElementById("categoryBar");
     const entryList = document.getElementById("entryList");
     const entryModal = document.getElementById("entryModal");
+    const dataModal = document.getElementById("dataModal");
     const entryForm = document.getElementById("entryForm");
     const modalTitle = document.getElementById("modalTitle");
 
     const entryIdInput = document.getElementById("entryId");
     const fieldService = document.getElementById("fieldService");
-    const fieldCategory = document.getElementById("fieldCategory");
+    const fieldKana = document.getElementById("fieldKana");
     const fieldLoginId = document.getElementById("fieldLoginId");
     const fieldPassword = document.getElementById("fieldPassword");
     const fieldUrl = document.getElementById("fieldUrl");
     const fieldMemo = document.getElementById("fieldMemo");
-    const categorySuggestions = document.getElementById("categorySuggestions");
-
-    const genLength = document.getElementById("genLength");
-    const genSymbols = document.getElementById("genSymbols");
-    const genNumbers = document.getElementById("genNumbers");
-    const genUpper = document.getElementById("genUpper");
 
     function loadEntries() {
       try {
@@ -501,6 +474,20 @@
 
     function saveEntries() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    }
+
+    // カタカナをひらがなに統一し、全角英数字・記号を半角化、小文字化して検索・ソート用文字列を生成
+    function normalizeText(str) {
+      if (!str) return "";
+      return String(str)
+        .normalize("NFKC")
+        .replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+        .toLowerCase();
+    }
+
+    function getSortKey(item) {
+      const base = (item.kana && item.kana.trim()) ? item.kana.trim() : (item.service || "");
+      return normalizeText(base);
     }
 
     function showToast(msg) {
@@ -527,90 +514,23 @@
       }
     }
 
-    function generatePassword() {
-      const len = Math.max(4, Math.min(64, parseInt(genLength.value, 10) || 16));
-      const lower = "abcdefghijklmnopqrstuvwxyz";
-      const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-      const numbers = "0123456789";
-      const symbols = "!@#$%^&*()-_=+[]{}<>?";
-
-      let pool = lower;
-      const guaranteed = [lower[randomIndex(lower.length)]];
-
-      if (genUpper.checked) {
-        pool += upper;
-        guaranteed.push(upper[randomIndex(upper.length)]);
-      }
-      if (genNumbers.checked) {
-        pool += numbers;
-        guaranteed.push(numbers[randomIndex(numbers.length)]);
-      }
-      if (genSymbols.checked) {
-        pool += symbols;
-        guaranteed.push(symbols[randomIndex(symbols.length)]);
-      }
-
-      const chars = [...guaranteed];
-      while (chars.length < len) {
-        chars.push(pool[randomIndex(pool.length)]);
-      }
-
-      for (let i = chars.length - 1; i > 0; i--) {
-        const j = randomIndex(i + 1);
-        [chars[i], chars[j]] = [chars[j], chars[i]];
-      }
-
-      fieldPassword.value = chars.slice(0, len).join("");
-      fieldPassword.type = "text";
-      document.getElementById("toggleModalPwBtn").textContent = "隠す";
-    }
-
-    function randomIndex(max) {
-      const arr = new Uint32Array(1);
-      crypto.getRandomValues(arr);
-      return arr[0] % max;
-    }
-
-    function getCategories() {
-      const set = new Set();
-      entries.forEach(e => {
-        if (e.category && e.category.trim()) set.add(e.category.trim());
-      });
-      return Array.from(set).sort((a, b) => a.localeCompare(b, "ja"));
-    }
-
-    function renderCategories() {
-      const cats = getCategories();
-      if (selectedCategory !== "ALL" && !cats.includes(selectedCategory)) {
-        selectedCategory = "ALL";
-      }
-
-      categorySuggestions.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">`).join("");
-
-      const allChip = `<button type="button" class="chip ${selectedCategory === "ALL" ? "active" : ""}" data-cat="ALL">すべて (${entries.length})</button>`;
-      const catChips = cats.map(c => {
-        const count = entries.filter(e => (e.category || "").trim() === c).length;
-        return `<button type="button" class="chip ${selectedCategory === c ? "active" : ""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)} (${count})</button>`;
-      }).join("");
-
-      categoryBar.innerHTML = allChip + catChips;
-    }
-
     function renderList() {
-      renderCategories();
+      const q = normalizeText(searchQuery.trim());
 
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = entries.filter(item => {
-        if (selectedCategory !== "ALL" && (item.category || "").trim() !== selectedCategory) {
-          return false;
-        }
-        if (!q) return true;
-        return [item.service, item.loginId, item.category, item.url, item.memo]
-          .some(v => (v || "").toLowerCase().includes(q));
-      });
+      const filtered = entries
+        .filter(item => {
+          if (!q) return true;
+          const targets = [item.service, item.kana, item.loginId, item.memo];
+          return targets.some(v => normalizeText(v).includes(q));
+        })
+        .sort((a, b) => {
+          const cmp = getSortKey(a).localeCompare(getSortKey(b), "ja");
+          if (cmp !== 0) return cmp;
+          return (a.service || "").localeCompare(b.service || "", "ja");
+        });
 
       if (filtered.length === 0) {
-        entryList.innerHTML = `<div class="empty">${entries.length === 0 ? "登録データがありません。「+ 追加」から登録できます。" : "該当するデータがありません。"}</div>`;
+        entryList.innerHTML = `<div class="empty">${entries.length === 0 ? "登録データがありません" : "該当するデータがありません"}</div>`;
         return;
       }
 
@@ -623,10 +543,7 @@
         return `
           <div class="row" data-id="${item.id}">
             <div class="col-service">
-              <div class="service-top">
-                <span class="service-name" title="${escapeHtml(item.service)}">${escapeHtml(item.service)}</span>
-                ${item.category ? `<span class="badge">${escapeHtml(item.category)}</span>` : ""}
-              </div>
+              <span class="service-name" title="${escapeHtml(item.service)}">${escapeHtml(item.service)}</span>
               ${(item.url || item.memo) ? `
                 <div class="service-meta">
                   ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">開く ↗</a>` : ""}
@@ -662,7 +579,7 @@
         modalTitle.textContent = "編集";
         entryIdInput.value = item.id;
         fieldService.value = item.service || "";
-        fieldCategory.value = item.category || "";
+        fieldKana.value = item.kana || "";
         fieldLoginId.value = item.loginId || "";
         fieldPassword.value = item.password || "";
         fieldUrl.value = item.url || "";
@@ -671,10 +588,6 @@
         modalTitle.textContent = "新規登録";
         entryForm.reset();
         entryIdInput.value = "";
-        genLength.value = 16;
-        genSymbols.checked = true;
-        genNumbers.checked = true;
-        genUpper.checked = true;
       }
       fieldPassword.type = "password";
       document.getElementById("toggleModalPwBtn").textContent = "表示";
@@ -694,13 +607,6 @@
     // Events
     searchInput.addEventListener("input", e => {
       searchQuery = e.target.value;
-      renderList();
-    });
-
-    categoryBar.addEventListener("click", e => {
-      const btn = e.target.closest(".chip");
-      if (!btn) return;
-      selectedCategory = btn.dataset.cat;
       renderList();
     });
 
@@ -744,15 +650,13 @@
       e.target.textContent = show ? "隠す" : "表示";
     });
 
-    document.getElementById("generatePwBtn").addEventListener("click", generatePassword);
-
     entryForm.addEventListener("submit", e => {
       e.preventDefault();
       const id = entryIdInput.value;
       const data = {
         id: id || crypto.randomUUID(),
         service: fieldService.value.trim(),
-        category: fieldCategory.value.trim(),
+        kana: fieldKana.value.trim(),
         loginId: fieldLoginId.value.trim(),
         password: fieldPassword.value,
         url: fieldUrl.value.trim(),
@@ -767,7 +671,7 @@
         if (idx !== -1) entries[idx] = data;
         showToast("更新しました");
       } else {
-        entries.unshift(data);
+        entries.push(data);
         showToast("追加しました");
       }
 
@@ -776,7 +680,14 @@
       renderList();
     });
 
-    // JSON Export / Import
+    // Data Modal (Backup / Restore)
+    document.getElementById("dataBtn").addEventListener("click", () => dataModal.showModal());
+    document.getElementById("closeDataModalBtn").addEventListener("click", () => dataModal.close());
+
+    dataModal.addEventListener("click", e => {
+      if (e.target === dataModal) dataModal.close();
+    });
+
     document.getElementById("exportBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(entries, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -786,7 +697,8 @@
       a.download = `passvault_${dateStr}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast("JSONを出力しました");
+      dataModal.close();
+      showToast("JSONをエクスポートしました");
     });
 
     const importFile = document.getElementById("importFile");
@@ -805,7 +717,7 @@
           .map(x => ({
             id: x.id || crypto.randomUUID(),
             service: String(x.service || "").trim(),
-            category: String(x.category || "").trim(),
+            kana: String(x.kana || "").trim(),
             loginId: String(x.loginId || "").trim(),
             password: String(x.password || ""),
             url: String(x.url || "").trim(),
@@ -817,9 +729,10 @@
         revealedIds.clear();
         saveEntries();
         renderList();
-        showToast(`${entries.length}件を読み込みました`);
+        dataModal.close();
+        showToast(`${entries.length}件をインポートしました`);
       } catch {
-        alert("JSONファイルの読み込みに失敗しました。形式を確認してください。");
+        alert("JSONファイルの読み込みに失敗しました");
       } finally {
         importFile.value = "";
       }

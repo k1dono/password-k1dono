@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PassVault</title>
+  <title>パスワード管理</title>
   <style>
     :root {
       --bg: #0d1015;
@@ -190,7 +190,7 @@
     }
 
     .field-val.masked {
-      letter-spacing: 2px;
+      letter-spacing: 1px;
       user-select: none;
     }
 
@@ -260,22 +260,41 @@
       gap: 12px;
     }
 
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
     .field-group {
       display: flex;
       flex-direction: column;
       gap: 5px;
     }
 
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     .field-label {
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
+    }
+
+    .toggle-kana-btn {
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 6px;
+      color: var(--accent);
+      background: transparent;
+      border: 1px solid var(--border);
+    }
+
+    .toggle-kana-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     .pw-input-wrap {
@@ -353,9 +372,6 @@
         grid-template-columns: 1fr;
         gap: 6px;
       }
-      .form-row-2 {
-        grid-template-columns: 1fr;
-      }
       .col-actions {
         justify-content: flex-end;
       }
@@ -385,15 +401,17 @@
       <div class="form-grid">
         <input type="hidden" id="entryId" />
 
-        <div class="form-row-2">
-          <div class="field-group">
+        <div class="field-group">
+          <div class="label-row">
             <label class="field-label" for="fieldService">サービス名</label>
-            <input type="text" id="fieldService" required />
+            <button type="button" class="toggle-kana-btn" id="toggleKanaBtn">+ 読み仮名</button>
           </div>
-          <div class="field-group">
-            <label class="field-label" for="fieldKana">読み仮名</label>
-            <input type="text" id="fieldKana" />
-          </div>
+          <input type="text" id="fieldService" required />
+        </div>
+
+        <div class="field-group hidden" id="kanaGroup">
+          <label class="field-label" for="fieldKana">読み仮名</label>
+          <input type="text" id="fieldKana" />
         </div>
 
         <div class="field-group">
@@ -457,6 +475,8 @@
     const entryIdInput = document.getElementById("entryId");
     const fieldService = document.getElementById("fieldService");
     const fieldKana = document.getElementById("fieldKana");
+    const kanaGroup = document.getElementById("kanaGroup");
+    const toggleKanaBtn = document.getElementById("toggleKanaBtn");
     const fieldLoginId = document.getElementById("fieldLoginId");
     const fieldPassword = document.getElementById("fieldPassword");
     const fieldUrl = document.getElementById("fieldUrl");
@@ -476,7 +496,6 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
     }
 
-    // カタカナをひらがなに統一し、全角英数字・記号を半角化、小文字化して検索・ソート用文字列を生成
     function normalizeText(str) {
       if (!str) return "";
       return String(str)
@@ -488,6 +507,16 @@
     function getSortKey(item) {
       const base = (item.kana && item.kana.trim()) ? item.kana.trim() : (item.service || "");
       return normalizeText(base);
+    }
+
+    function setKanaVisible(visible) {
+      if (visible) {
+        kanaGroup.classList.remove("hidden");
+        toggleKanaBtn.classList.add("hidden");
+      } else {
+        kanaGroup.classList.add("hidden");
+        toggleKanaBtn.classList.remove("hidden");
+      }
     }
 
     function showToast(msg) {
@@ -537,7 +566,7 @@
       entryList.innerHTML = filtered.map(item => {
         const isRevealed = revealedIds.has(item.id);
         const pwDisplay = item.password
-          ? (isRevealed ? escapeHtml(item.password) : "••••")
+          ? (isRevealed ? escapeHtml(item.password) : "•".repeat(item.password.length))
           : "";
 
         return `
@@ -584,10 +613,12 @@
         fieldPassword.value = item.password || "";
         fieldUrl.value = item.url || "";
         fieldMemo.value = item.memo || "";
+        setKanaVisible(Boolean(item.kana && item.kana.trim()));
       } else {
         modalTitle.textContent = "新規登録";
         entryForm.reset();
         entryIdInput.value = "";
+        setKanaVisible(false);
       }
       fieldPassword.type = "password";
       document.getElementById("toggleModalPwBtn").textContent = "表示";
@@ -608,6 +639,11 @@
     searchInput.addEventListener("input", e => {
       searchQuery = e.target.value;
       renderList();
+    });
+
+    toggleKanaBtn.addEventListener("click", () => {
+      setKanaVisible(true);
+      fieldKana.focus();
     });
 
     entryList.addEventListener("click", e => {
@@ -694,7 +730,7 @@
       const a = document.createElement("a");
       const dateStr = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `passvault_${dateStr}.json`;
+      a.download = `パスワード管理_${dateStr}.json`;
       a.click();
       URL.revokeObjectURL(url);
       dataModal.close();

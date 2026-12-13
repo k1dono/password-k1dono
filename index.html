@@ -260,26 +260,18 @@
       gap: 10px;
     }
 
-    .top-fields {
-      display: flex;
-      gap: 8px;
-      align-items: flex-end;
-    }
-
-    .service-col {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-    .kana-col {
-      flex: 0 0 135px;
-      min-width: 0;
-    }
-
     .field-group {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      min-height: 22px;
     }
 
     .field-label {
@@ -288,19 +280,33 @@
       color: var(--muted);
     }
 
-    .toggle-kana-btn {
-      padding: 9px 10px;
+    .kana-trigger {
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      line-height: 1.2;
     }
 
-    .toggle-kana-btn:hover {
+    .kana-trigger:hover {
       color: var(--text);
-      border-color: #3d4657;
+      background: transparent;
+      border: none;
+    }
+
+    .kana-inline-input {
+      width: auto;
+      min-width: 120px;
+      max-width: 190px;
+      padding: 2px 8px;
+      font-size: 12px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
     }
 
     .hidden {
@@ -411,18 +417,13 @@
       <div class="form-grid">
         <input type="hidden" id="entryId" />
 
-        <div class="top-fields">
-          <div class="field-group service-col">
+        <div class="field-group">
+          <div class="label-row">
             <label class="field-label" for="fieldService">サービス名</label>
-            <input type="text" id="fieldService" required />
+            <button type="button" class="kana-trigger" id="toggleKanaBtn">読み仮名</button>
+            <input type="text" id="fieldKana" class="kana-inline-input hidden" aria-label="読み仮名" />
           </div>
-
-          <button type="button" class="toggle-kana-btn" id="toggleKanaBtn">+ 読み仮名</button>
-
-          <div class="field-group kana-col hidden" id="kanaGroup">
-            <label class="field-label" for="fieldKana">読み仮名</label>
-            <input type="text" id="fieldKana" />
-          </div>
+          <input type="text" id="fieldService" required />
         </div>
 
         <div class="field-group">
@@ -486,7 +487,6 @@
     const entryIdInput = document.getElementById("entryId");
     const fieldService = document.getElementById("fieldService");
     const fieldKana = document.getElementById("fieldKana");
-    const kanaGroup = document.getElementById("kanaGroup");
     const toggleKanaBtn = document.getElementById("toggleKanaBtn");
     const fieldLoginId = document.getElementById("fieldLoginId");
     const fieldPassword = document.getElementById("fieldPassword");
@@ -520,12 +520,12 @@
       return normalizeText(base);
     }
 
-    function setKanaVisible(visible) {
-      if (visible) {
-        kanaGroup.classList.remove("hidden");
+    function setKanaEditing(editing) {
+      if (editing) {
         toggleKanaBtn.classList.add("hidden");
+        fieldKana.classList.remove("hidden");
       } else {
-        kanaGroup.classList.add("hidden");
+        fieldKana.classList.add("hidden");
         toggleKanaBtn.classList.remove("hidden");
       }
     }
@@ -624,12 +624,12 @@
         fieldPassword.value = item.password || "";
         fieldUrl.value = item.url || "";
         fieldMemo.value = item.memo || "";
-        setKanaVisible(Boolean(item.kana && item.kana.trim()));
+        setKanaEditing(Boolean(item.kana && item.kana.trim()));
       } else {
         modalTitle.textContent = "新規登録";
         entryForm.reset();
         entryIdInput.value = "";
-        setKanaVisible(false);
+        setKanaEditing(false);
       }
       fieldPassword.type = "password";
       document.getElementById("toggleModalPwBtn").textContent = "表示";
@@ -653,7 +653,7 @@
     });
 
     toggleKanaBtn.addEventListener("click", () => {
-      setKanaVisible(true);
+      setKanaEditing(true);
       fieldKana.focus();
     });
 

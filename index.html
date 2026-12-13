@@ -118,18 +118,18 @@
     .list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .row {
       display: grid;
-      grid-template-columns: minmax(140px, 1.3fr) minmax(150px, 1.4fr) minmax(150px, 1.3fr) auto;
+      grid-template-columns: minmax(140px, 1.3fr) minmax(150px, 1.4fr) minmax(150px, 1.3fr);
       gap: 8px;
       align-items: center;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 8px 10px;
+      padding: 10px;
     }
 
     .row:hover {
@@ -143,12 +143,21 @@
       gap: 2px;
     }
 
+    .service-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
     .service-name {
       font-weight: 600;
       font-size: 14px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      min-width: 0;
     }
 
     .service-meta {
@@ -186,7 +195,7 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 4px 6px;
+      padding: 5px 8px;
     }
 
     .field-val {
@@ -222,11 +231,11 @@
     .col-actions {
       display: flex;
       gap: 4px;
-      justify-content: flex-end;
+      flex-shrink: 0;
     }
 
     .col-actions button {
-      padding: 5px 9px;
+      padding: 4px 9px;
       font-size: 12px;
       font-weight: 500;
     }
@@ -416,9 +425,6 @@
       .row {
         grid-template-columns: 1fr;
         gap: 6px;
-      }
-      .col-actions {
-        justify-content: flex-end;
       }
     }
   </style>
@@ -624,7 +630,13 @@
         return `
           <div class="row" data-id="${item.id}">
             <div class="col-service">
-              <span class="service-name" title="${escapeHtml(item.service)}">${escapeHtml(item.service)}</span>
+              <div class="service-header">
+                <span class="service-name" title="${escapeHtml(item.service)}">${escapeHtml(item.service)}</span>
+                <div class="col-actions">
+                  <button type="button" data-action="edit">編集</button>
+                  <button type="button" class="danger" data-action="delete">削除</button>
+                </div>
+              </div>
               ${(item.url || item.memo) ? `
                 <div class="service-meta">
                   ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">開く ↗</a>` : ""}
@@ -644,11 +656,6 @@
                 <button type="button" class="icon-btn" data-action="toggle-pw">${isRevealed ? "隠す" : "表示"}</button>
                 <button type="button" class="icon-btn" data-action="copy-pw">コピー</button>
               ` : ""}
-            </div>
-
-            <div class="col-actions">
-              <button type="button" data-action="edit">編集</button>
-              <button type="button" class="danger" data-action="delete">削除</button>
             </div>
           </div>
         `;
